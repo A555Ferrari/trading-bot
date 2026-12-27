@@ -1,0 +1,12 @@
+services:
+  paper-trader:
+    build: ./paper_trader
+    container_name: paper-trader
+    restart: unless-stopped
+    ports:
+      - "8088:8088"
+    volumes:
+      - ./data:/data
+    environment:
+      - RUN_INTERVAL_HOURS=0.25
+      - DASHBOARD_PORT=8088
