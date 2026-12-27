@@ -1,0 +1,53 @@
+# STRATEGIE 3 - Dip-Kauf (1h): Schluss >= 5 % unter dem Schluss 3 Kerzen davor -> kaufen, nach 24 Kerzen verkaufen.
+# Nur Paper. Kein Stop-Loss (so im Backtest getestet). Eigene Datenbank unter data/s3/
+# Positionsgroesse: Konto / 5 pro Coin (max. 1 Position pro Coin, kein Nachkaufen). Tages-Limit praktisch aus (100 %).
+mode: paper
+market: spot
+strategy: dip_buy
+symbols:
+- BTCUSDT
+- ETHUSDT
+- SOLUSDT
+- BNBUSDT
+- XRPUSDT
+interval: '60'
+capital_usdt: 280
+risk:
+  risk_per_trade_pct: 1.0
+  max_open_positions: 5
+  allow_correlated_double: true
+  daily_loss_limit_pct: 100.0
+  max_drawdown_pct: 20.0
+  max_leverage_perp: 1.0
+  max_spread_pct: 0.3
+costs:
+  taker_fee_spot: 0.001
+  taker_fee_perp: 0.00055
+  slippage: 0.0002
+params:
+  dip_buy:
+    dip_pct: 5.0
+    dip_bars: 3
+    hold_bars: 24
+loop:
+  poll_seconds: 30
+paths:
+  db: data/s3/bot.db
+  log: data/s3/bot.log
+  journal_csv: data/s3/trade_journal.csv
+exchange_limits:
+  SOLUSDT:
+    qty_step: 0.001
+    min_notional: 5.0
+  BNBUSDT:
+    qty_step: 0.0001
+    min_notional: 5.0
+  XRPUSDT:
+    qty_step: 0.1
+    min_notional: 5.0
+  BTCUSDT:
+    qty_step: 1.0e-06
+    min_notional: 5.0
+  ETHUSDT:
+    qty_step: 1.0e-05
+    min_notional: 5.0

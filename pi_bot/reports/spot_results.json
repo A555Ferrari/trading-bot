@@ -1,0 +1,210 @@
+[
+  {
+    "market": "spot",
+    "strategy": "ema_cross",
+    "metrics": {
+      "n": 125,
+      "winrate": 0.328,
+      "pf": 0.8172099340025472,
+      "exp_r": -0.12018098319901245,
+      "sharpe": -0.6900288790581041,
+      "max_dd": 0.20345415910964565,
+      "ret": -0.11130703346787563,
+      "fees_funding": 0.0
+    },
+    "mc": {
+      "n_trades": 125,
+      "n_sims": 5000,
+      "dd_median": 0.16242064206751006,
+      "dd_p95": 0.21217765859039972,
+      "p_kill": 0.682,
+      "p_ruin": 0.0,
+      "valid": true
+    },
+    "windows": [
+      {
+        "oos_from": "2024-08-28",
+        "oos_to": "2024-11-27",
+        "params": "sl=2.0 rr=2.0 vol=False",
+        "is_pf": 1.1,
+        "oos_trades": 14,
+        "oos_ret": -0.007080636497120429,
+        "kill": false
+      },
+      {
+        "oos_from": "2024-11-27",
+        "oos_to": "2025-02-26",
+        "params": "sl=2.0 rr=2.0 vol=False",
+        "is_pf": 0.86,
+        "oos_trades": 22,
+        "oos_ret": -0.0073708016584354,
+        "kill": false
+      },
+      {
+        "oos_from": "2025-02-26",
+        "oos_to": "2025-05-28",
+        "params": "sl=2.0 rr=2.0 vol=False",
+        "is_pf": 0.79,
+        "oos_trades": 23,
+        "oos_ret": 0.025914230468317534,
+        "kill": false
+      },
+      {
+        "oos_from": "2025-05-28",
+        "oos_to": "2025-08-28",
+        "params": "sl=2.0 rr=2.0 vol=False",
+        "is_pf": 0.93,
+        "oos_trades": 25,
+        "oos_ret": -0.06913745908962388,
+        "kill": false
+      },
+      {
+        "oos_from": "2025-08-28",
+        "oos_to": "2025-11-27",
+        "params": "sl=2.0 rr=2.0 vol=True",
+        "is_pf": 0.89,
+        "oos_trades": 9,
+        "oos_ret": -0.04925939179379668,
+        "kill": false
+      },
+      {
+        "oos_from": "2025-11-27",
+        "oos_to": "2026-02-26",
+        "params": "sl=2.0 rr=2.0 vol=True",
+        "is_pf": 0.8,
+        "oos_trades": 7,
+        "oos_ret": -0.02646502924140015,
+        "kill": false
+      },
+      {
+        "oos_from": "2026-02-26",
+        "oos_to": "2026-05-28",
+        "params": "sl=2.0 rr=2.0 vol=False",
+        "is_pf": 0.65,
+        "oos_trades": 16,
+        "oos_ret": 0.05552240568468658,
+        "kill": false
+      },
+      {
+        "oos_from": "2026-05-28",
+        "oos_to": "2026-08-28",
+        "params": "sl=2.0 rr=2.0 vol=True",
+        "is_pf": 0.72,
+        "oos_trades": 9,
+        "oos_ret": -0.033564105597529426,
+        "kill": false
+      }
+    ],
+    "oos_start_idx": 9460,
+    "oos_end_idx": 18220,
+    "bh": {
+      "ret": 0.8763539902569365,
+      "max_dd": 0.46822815256348344
+    },
+    "gate": "NO-GO: Profit Factor 0.82 <= 1.3"
+  },
+  {
+    "market": "spot",
+    "strategy": "rsi_pullback",
+    "metrics": {
+      "n": 86,
+      "winrate": 0.32558139534883723,
+      "pf": 0.5682189644966529,
+      "exp_r": -0.3347552420859726,
+      "sharpe": -1.6351104402923218,
+      "max_dd": 0.1937496783122581,
+      "ret": -0.17733429758058428,
+      "fees_funding": 0.0
+    },
+    "mc": {
+      "n_trades": 86,
+      "n_sims": 5000,
+      "dd_median": 0.19178909066156163,
+      "dd_p95": 0.2200794139847785,
+      "p_kill": 1.0,
+      "p_ruin": 0.0,
+      "valid": true
+    },
+    "windows": [
+      {
+        "oos_from": "2024-08-28",
+        "oos_to": "2024-11-27",
+        "params": "sl=2.0 rr=2.0 vol=False",
+        "is_pf": 0.81,
+        "oos_trades": 17,
+        "oos_ret": -0.0531016803334492,
+        "kill": false
+      },
+      {
+        "oos_from": "2024-11-27",
+        "oos_to": "2025-02-26",
+        "params": "sl=2.0 rr=1.5 vol=False",
+        "is_pf": 0.8,
+        "oos_trades": 7,
+        "oos_ret": 0.018052923345090788,
+        "kill": false
+      },
+      {
+        "oos_from": "2025-02-26",
+        "oos_to": "2025-05-28",
+        "params": "sl=2.0 rr=1.5 vol=False",
+        "is_pf": 0.66,
+        "oos_trades": 15,
+        "oos_ret": 0.013510580338598421,
+        "kill": false
+      },
+      {
+        "oos_from": "2025-05-28",
+        "oos_to": "2025-08-28",
+        "params": "sl=2.0 rr=2.0 vol=True",
+        "is_pf": 0.88,
+        "oos_trades": 10,
+        "oos_ret": -0.0391432937898768,
+        "kill": false
+      },
+      {
+        "oos_from": "2025-08-28",
+        "oos_to": "2025-11-27",
+        "params": "sl=2.0 rr=2.0 vol=True",
+        "is_pf": 0.88,
+        "oos_trades": 5,
+        "oos_ret": -0.03989087640136735,
+        "kill": false
+      },
+      {
+        "oos_from": "2025-11-27",
+        "oos_to": "2026-02-26",
+        "params": "sl=2.0 rr=1.5 vol=False",
+        "is_pf": 0.81,
+        "oos_trades": 5,
+        "oos_ret": -0.04092242596130391,
+        "kill": false
+      },
+      {
+        "oos_from": "2026-02-26",
+        "oos_to": "2026-05-28",
+        "params": "sl=1.5 rr=1.5 vol=True",
+        "is_pf": 0.7,
+        "oos_trades": 14,
+        "oos_ret": -0.044013586536668536,
+        "kill": false
+      },
+      {
+        "oos_from": "2026-05-28",
+        "oos_to": "2026-08-28",
+        "params": "sl=1.5 rr=1.5 vol=True",
+        "is_pf": 0.48,
+        "oos_trades": 13,
+        "oos_ret": -0.004510404764288878,
+        "kill": false
+      }
+    ],
+    "oos_start_idx": 9460,
+    "oos_end_idx": 18220,
+    "bh": {
+      "ret": 0.8763539902569365,
+      "max_dd": 0.46822815256348344
+    },
+    "gate": "NO-GO: Profit Factor 0.57 <= 1.3"
+  }
+]

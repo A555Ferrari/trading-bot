@@ -1,0 +1,42 @@
+# Alle Parameter an einem Ort. API-Keys NICHT hier, sondern in .env.
+
+mode: paper            # paper | testnet | live   (Standard: paper)
+market: spot           # Laufzeit-Bot: nur Spot, nur Long
+strategy: sma_trend     # Ergebnis der Strategiesuche (siehe README / reports)
+symbols: [BTCUSDT, ETHUSDT]
+interval: "240"        # 4h-Kerzen, Signale nur bei geschlossener Kerze
+capital_usdt: 280      # ca. 250 CHF (Kurs vor dem Start pruefen); nur fuer Paper/Backtest. Testnet/Live nutzen den echten Kontostand.
+
+risk:
+  risk_per_trade_pct: 1.0          # max. Verlust pro Trade in % vom Konto (inkl. Gebuehren/Slippage)
+  max_open_positions: 2
+  allow_correlated_double: true    # true = BTC und ETH duerfen gleichzeitig offen sein (je 1% Risiko = max. 2% total). false = nur eine Position
+  daily_loss_limit_pct: 3.0        # danach keine neuen Trades bis zum naechsten UTC-Tag
+  max_drawdown_pct: 15.0           # Kill-Switch: alles schliessen, Bot stoppt, Meldung
+  max_leverage_perp: 2.0           # Spot immer 1x
+  max_spread_pct: 0.10             # bei groesserem Spread kein Einstieg
+
+costs:
+  taker_fee_spot: 0.001            # Bybit Spot Taker (Standard-Tier)
+  taker_fee_perp: 0.00055          # Bybit USDT-Perp Taker
+  slippage: 0.0002                 # pro Ausfuehrung
+
+# Parameter der gewaehlten Strategie (Standardwerte; der Walk-Forward-Test waehlt zwischen wenigen Varianten)
+params:
+  ema_cross:    {sl_atr: 2.0, rr: 2.0, vol_filter: true}
+  rsi_pullback: {sl_atr: 1.5, rr: 2.0, vol_filter: true}
+  donchian:     {sl_atr: 3.0, n_in: 120, n_out: 60, trail: true}   # 20-Tage-Ausbruch rein, 10-Tage-Tief raus
+  sma_trend:    {sl_atr: 3.0, n_in: 10, n_out: 100, trail: true}   # SMA10 kreuzt SMA100 (4h); Ausstieg bei Gegen-Kreuzung
+
+loop:
+  poll_seconds: 30                 # wie oft nach neuer geschlossener Kerze geschaut wird
+
+paths:
+  db: data/bot.db
+  log: data/bot.log
+  journal_csv: data/trade_journal.csv
+
+# Bybit-Spot-Mindestgroessen (fuer Paper-Rechnung; live/testnet rundet ccxt selbst). Vor dem Live-Gang pruefen!
+exchange_limits:
+  BTCUSDT: {qty_step: 0.000001, min_notional: 5.0}
+  ETHUSDT: {qty_step: 0.00001,  min_notional: 5.0}

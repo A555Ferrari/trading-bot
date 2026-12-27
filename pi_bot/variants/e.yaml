@@ -1,0 +1,66 @@
+# STRATEGIE 2 (= Variante E) - Mehr Risiko: SMA 10/200, Stop 4xATR, 3% Risiko, 5 Coins, bis 5 Positionen, Kill-Switch 35%
+# Paper-Modus, eigene Datenbank unter data/e/
+mode: paper
+market: spot
+strategy: sma_trend
+symbols:
+- BTCUSDT
+- ETHUSDT
+- SOLUSDT
+- BNBUSDT
+- XRPUSDT
+interval: '240'
+capital_usdt: 280
+risk:
+  risk_per_trade_pct: 3.0
+  max_open_positions: 5
+  allow_correlated_double: true
+  daily_loss_limit_pct: 8.0
+  max_drawdown_pct: 35.0
+  max_leverage_perp: 2.0
+  max_spread_pct: 0.1
+costs:
+  taker_fee_spot: 0.001
+  taker_fee_perp: 0.00055
+  slippage: 0.0002
+params:
+  ema_cross:
+    sl_atr: 2.0
+    rr: 2.0
+    vol_filter: true
+  rsi_pullback:
+    sl_atr: 1.5
+    rr: 2.0
+    vol_filter: true
+  donchian:
+    sl_atr: 3.0
+    n_in: 120
+    n_out: 60
+    trail: true
+  sma_trend:
+    sl_atr: 4.0
+    n_in: 10
+    n_out: 200
+    trail: true
+loop:
+  poll_seconds: 30
+paths:
+  db: data/e/bot.db
+  log: data/e/bot.log
+  journal_csv: data/e/trade_journal.csv
+exchange_limits:
+  SOLUSDT:
+    qty_step: 0.001
+    min_notional: 5.0
+  BNBUSDT:
+    qty_step: 0.0001
+    min_notional: 5.0
+  XRPUSDT:
+    qty_step: 0.1
+    min_notional: 5.0
+  BTCUSDT:
+    qty_step: 1.0e-06
+    min_notional: 5.0
+  ETHUSDT:
+    qty_step: 1.0e-05
+    min_notional: 5.0

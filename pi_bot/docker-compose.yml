@@ -1,0 +1,36 @@
+# Zwei Container: der Bot und das Dashboard. Beide teilen ./data (SQLite) und lesen ./config.yaml.
+services:
+  bot:
+    build: .
+    container_name: bybit-bot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - TZ=UTC
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+      - ./config.yaml:/app/config.yaml:ro
+    healthcheck:
+      test: ["CMD", "python", "-m", "bot.healthcheck"]
+      interval: 2m
+      timeout: 15s
+      retries: 3
+      start_period: 3m
+
+  dashboard:
+    build: .
+    container_name: bybit-dashboard
+    restart: unless-stopped
+    command: ["python", "-m", "bot.dashboard"]
+    env_file: .env
+    environment:
+      - TZ=UTC
+      - DASHBOARD_PORT=8090
+    # Standard: nur lokal erreichbar. Fuer LAN/Tailscale in .env DASHBOARD_BIND=0.0.0.0 setzen
+    # (das Dashboard hat keine Benutzerverwaltung - nie ins offene Internet stellen).
+    ports:
+      - "${DASHBOARD_BIND:-127.0.0.1}:8090:8090"
+    volumes:
+      - ./data:/app/data
+      - ./config.yaml:/app/config.yaml:ro

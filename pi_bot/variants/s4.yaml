@@ -1,0 +1,54 @@
+# STRATEGIE 4 - Dip-Kauf (1h) mit Take-Profit: Fall >= 5 % in 3 Std -> kaufen; verkaufen bei +5 % oder spaetestens nach 72 Kerzen.
+# Nur Paper. Kein Stop-Loss (im Backtest bringt ein Stop nichts oder schadet). Eigene Datenbank unter data/s4/
+# Positionsgroesse: Konto / 5 pro Coin (max. 1 Position pro Coin, kein Nachkaufen). Tages-Limit praktisch aus (100 %).
+mode: paper
+market: spot
+strategy: dip_buy
+symbols:
+- BTCUSDT
+- ETHUSDT
+- SOLUSDT
+- BNBUSDT
+- XRPUSDT
+interval: '60'
+capital_usdt: 280
+risk:
+  risk_per_trade_pct: 1.0
+  max_open_positions: 5
+  allow_correlated_double: true
+  daily_loss_limit_pct: 100.0
+  max_drawdown_pct: 20.0
+  max_leverage_perp: 1.0
+  max_spread_pct: 0.3
+costs:
+  taker_fee_spot: 0.001
+  taker_fee_perp: 0.00055
+  slippage: 0.0002
+params:
+  dip_buy:
+    dip_pct: 5.0
+    dip_bars: 3
+    hold_bars: 72
+    tp_pct: 5.0
+loop:
+  poll_seconds: 30
+paths:
+  db: data/s4/bot.db
+  log: data/s4/bot.log
+  journal_csv: data/s4/trade_journal.csv
+exchange_limits:
+  SOLUSDT:
+    qty_step: 0.001
+    min_notional: 5.0
+  BNBUSDT:
+    qty_step: 0.0001
+    min_notional: 5.0
+  XRPUSDT:
+    qty_step: 0.1
+    min_notional: 5.0
+  BTCUSDT:
+    qty_step: 1.0e-06
+    min_notional: 5.0
+  ETHUSDT:
+    qty_step: 1.0e-05
+    min_notional: 5.0

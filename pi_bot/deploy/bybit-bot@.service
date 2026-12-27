@@ -1,0 +1,24 @@
+# systemd-Vorlage: ein Dienst pro Variante, z. B. bybit-bot@a  (liest variants/a.yaml)
+# Installation: sudo cp deploy/bybit-bot@.service /etc/systemd/system/ ; USER und PFAD unten anpassen
+#               sudo systemctl daemon-reload ; sudo systemctl enable --now bybit-bot@a
+# Log:          journalctl -u bybit-bot@a -f
+[Unit]
+Description=Bybit Trendbot Variante %i (Paper)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/bybit_bot
+EnvironmentFile=/home/pi/bybit_bot/.env
+Environment=BOT_CONFIG=variants/%i.yaml
+ExecStart=/home/pi/bybit_bot/.venv/bin/python -m bot.main --config variants/%i.yaml
+Restart=always
+RestartSec=15
+# Bot ist klein: harte Grenzen, damit er andere Programme auf dem Pi nie ausbremst
+MemoryMax=150M
+CPUQuota=50%
+Nice=10
+
+[Install]
+WantedBy=multi-user.target
