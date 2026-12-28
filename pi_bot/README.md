@@ -1,5 +1,7 @@
 # Der zweite Bot (Raspberry Pi)
 
+**Deutsch** | [English](README.en.md)
+
 Handelt nur mit Spielgeld. Er lief vom 20. bis 27. November 2026 in vier Varianten auf einem Raspberry Pi 1. Warum er abgeschaltet ist, steht in der [Hauptseite](../README.md).
 
 | Datei | Inhalt |

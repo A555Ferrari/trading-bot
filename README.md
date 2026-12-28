@@ -1,5 +1,7 @@
 # Trading-Bot, abgeschaltet
 
+**Deutsch** | [English](README.en.md)
+
 Ich wollte einen Bot, der für mich mit Krypto handelt. Von September bis Dezember 2026 habe ich gebaut, getestet und verworfen. Gefunden habe ich keine Strategie, die sich lohnt.
 
 Es war immer nur Spielgeld.

@@ -1,5 +1,7 @@
 # Analyse: Hebel, Pyramiding, Martingale/Verdopplung
 
+**Deutsch** | [English](analyse.en.md)
+
 **Datum:** 2026-09-17
 **Basis:** Bestehende Live-Strategie (MA20/50-Crossover + RSI-Filter, 30% Fixed-Fractional-Risiko, SL 10%/TP 25%, 16-Asset-Universum, 30-Min-Kerzen), Backtest über 10'000 Kerzen (~208 Tage) je Asset, echte Binance-Daten.
 
